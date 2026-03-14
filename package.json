@@ -13,7 +13,6 @@
     "check:content": "node ./scripts/check-content-integrity.mjs"
   },
   "dependencies": {
-    "@next/swc-win32-x64-msvc": "^14.1.0",
     "es-abstract": "^1.24.1",
     "language-subtag-registry": "^0.4.2",
     "next": "14.1.0",
