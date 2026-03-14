@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+ --color-burgundy: #722f37;
+ --color-burgundy-dark: #5c252c;
+ --color-midnight: #1e3a5f;
+ --color-gold: #c9a227;
+ --color-gold-light: #d4af37;
+ --color-ivory: #fffff0;
+ --color-cream: #f8f6f1;
+ --color-gray-light: #f2efe8;
+ --type-body-size: clamp(1rem, 0.3vw + 0.95rem, 1.12rem);
+ --type-body-leading: 1.9;
+ --type-title-size: clamp(1.72rem, 1vw + 1.44rem, 2.28rem);
+ --type-title-leading: 1.26;
+ --type-subtitle-size: clamp(1.06rem, 0.5vw + 0.95rem, 1.28rem);
+ --prose-measure: 82ch;
+}
+
+html {
+ scroll-behavior: smooth;
+ -webkit-text-size-adjust: 100%;
+}
+
+body {
+ @apply bg-cream text-slate-900;
+ font-family: var(--font-body), Georgia, Cambria, "Times New Roman", serif;
+ line-height: var(--type-body-leading);
+ letter-spacing: 0.002em;
+ text-rendering: optimizeLegibility;
+ font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.skip-link {
+ position: fixed;
+ top: 0.75rem;
+ left: 0.75rem;
+ z-index: 100;
+ transform: translateY(-180%);
+ border-radius: 0.65rem;
+ border: 1px solid rgb(114 47 55 / 45%);
+ background: rgb(255 255 255 / 98%);
+ color: #5c252c;
+ padding: 0.5rem 0.75rem;
+ font-family: var(--font-ui), system-ui, "Segoe UI", sans-serif;
+ font-size: 0.83rem;
+ font-weight: 600;
+ line-height: 1.3;
+ box-shadow: 0 10px 18px rgb(30 58 95 / 12%);
+ transition: transform 0.16s ease-out;
+}
+
+.skip-link:focus-visible {
+ transform: translateY(0);
+ outline: 2px solid rgb(114 47 55 / 35%);
+ outline-offset: 2px;
+}
+
+main {
+ @apply min-h-screen;
+ background:
+ radial-gradient(circle at top right, rgb(201 162 39 / 6%), transparent 30%),
+ radial-gradient(circle at top left, rgb(30 58 95 / 5%), transparent 35%);
+}
+
+.heading-serif {
+ font-family: var(--font-body), Georgia, Cambria, "Times New Roman", serif;
+}
+
+.section-shell {
+ @apply w-full py-10 lg:py-12;
+}
+
+.section-title {
+ @apply heading-serif font-semibold text-burgundy mb-4;
+ font-size: var(--type-title-size);
+ line-height: var(--type-title-leading);
+ text-wrap: balance;
+}
+
+.section-subtitle {
+ @apply heading-serif text-midnight mb-2;
+ font-size: var(--type-subtitle-size);
+ line-height: 1.5;
+ text-wrap: balance;
+}
+
+.prose-body {
+ @apply w-full text-slate-800;
+ font-size: var(--type-body-size);
+ line-height: var(--type-body-leading);
+}
+
+.prose-body > p,
+.prose-body > ul,
+.prose-body > ol,
+.prose-body > blockquote,
+.prose-body > h3,
+.prose-body > h4 {
+ max-width: var(--prose-measure);
+}
+
+.prose-body p {
+ @apply mb-4;
+ text-wrap: pretty;
+}
+
+.prose-body p:last-child {
+ @apply mb-0;
+}
+
+.prose-body h3 {
+ text-wrap: balance;
+ letter-spacing: 0.01em;
+ line-height: 1.45;
+}
+
+.prose-body ol,
+.prose-body ul {
+ @apply mb-4;
+}
+
+.fade-in-up {
+ opacity: 0;
+ transform: translateY(12px);
+ animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .fade-in-up {
+ animation: none;
+ opacity: 1;
+ transform: none;
+ }
+}
+
+.nav-link {
+ @apply flex items-center gap-2 text-sm md:text-[0.95rem] text-slate-700 hover:text-burgundy transition-colors;
+ font-family: var(--font-ui), system-ui, "Segoe UI", sans-serif;
+}
+
+.nav-indicator {
+ @apply h-px w-6 bg-slate-300 group-hover:bg-burgundy transition-colors;
+}
+
+.nav-link-active {
+ @apply text-burgundy font-semibold;
+}
+
+.nav-indicator-active {
+ @apply h-[2px] w-7 bg-burgundy;
+}
+
+.card-surface {
+ @apply bg-white/85 backdrop-blur-sm border border-slate-200/75 shadow-sm;
+}
+
+.toc-scroll {
+ scrollbar-width: thin;
+ scrollbar-color: rgb(114 47 55 / 45%) rgb(30 58 95 / 8%);
+}
+
+.toc-scroll::-webkit-scrollbar {
+ width: 8px;
+}
+
+.toc-scroll::-webkit-scrollbar-thumb {
+ background: rgb(114 47 55 / 35%);
+ border-radius: 999px;
+}
+
+.toc-scroll::-webkit-scrollbar-track {
+ background: rgb(30 58 95 / 8%);
+}
+
+.gold-border {
+ border-color: var(--color-gold);
+}
+
+.gold-text {
+ color: var(--color-gold);
+}
+
+.gold-bg-soft {
+ background: radial-gradient(circle at top left, #fff9e6, transparent 55%),
+ radial-gradient(circle at bottom right, #fef3c7, transparent 55%);
+}
+
+.citation-marker {
+ margin-left: 0.14rem;
+ position: relative;
+ top: -0.42em;
+ vertical-align: baseline;
+ line-height: 1;
+ font-family: var(--font-ui), system-ui, "Segoe UI", sans-serif;
+}
+
+.citation-marker a {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ min-width: 1.35em;
+ padding: 0.05rem 0.38rem;
+ border-radius: 9999px;
+ border: 1px solid rgb(122 46 58 / 28%);
+ background: rgb(122 46 58 / 7%);
+ font-size: 0.66em;
+ line-height: 1.1;
+ font-weight: 600;
+ color: #7a2e3a;
+ text-decoration: none !important;
+ text-underline-offset: 0;
+ text-decoration-thickness: 0;
+ transition: all 0.16s ease;
+}
+
+.citation-marker a:hover {
+ color: #5c252c;
+ border-color: rgb(92 37 44 / 58%);
+ background: rgb(92 37 44 / 12%);
+}
+
+.citation-marker a:focus-visible {
+ outline: none;
+ border-color: rgb(92 37 44 / 72%);
+ box-shadow: 0 0 0 2px rgb(255 255 255 / 96%), 0 0 0 4px rgb(114 47 55 / 28%);
+}
+
+.citation-chip {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ border-radius: 9999px;
+ border: 1px solid rgb(30 58 95 / 25%);
+ background: rgb(30 58 95 / 7%);
+ color: #1e3a5f;
+ padding: 0.08rem 0.42rem;
+ font-size: 0.78rem;
+ line-height: 1.2;
+ text-decoration: none;
+ font-family: var(--font-ui), system-ui, "Segoe UI", sans-serif;
+ font-weight: 600;
+ transition: all 0.16s ease;
+}
+
+.citation-chip:hover {
+ border-color: rgb(114 47 55 / 45%);
+ color: #5c252c;
+ background: rgb(114 47 55 / 9%);
+}
+
+.citation-chip:focus-visible {
+ outline: none;
+ border-color: rgb(92 37 44 / 58%);
+ box-shadow: 0 0 0 2px rgb(255 255 255 / 96%), 0 0 0 4px rgb(114 47 55 / 22%);
+}
+
+@media (min-width: 1536px) {
+ :root {
+ --prose-measure: 86ch;
+ }
+}

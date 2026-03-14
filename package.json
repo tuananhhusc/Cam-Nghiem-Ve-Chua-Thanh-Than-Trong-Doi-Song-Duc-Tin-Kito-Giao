@@ -1,0 +1,35 @@
+{
+  "name": "cam-nghiem-chua-thanh-than",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "set WATCHPACK_POLLING=true&& set CHOKIDAR_USEPOLLING=1&& next dev --hostname localhost --port 3000",
+    "dev:once": "next dev",
+    "dev:always": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/dev-always.ps1",
+    "build": "next build",
+    "start": "next start",
+    "lint": "npm run check:encoding && npm run check:content && eslint . --ext .js,.jsx,.ts,.tsx --max-warnings=0",
+    "check:encoding": "node ./scripts/check-encoding.mjs",
+    "check:content": "node ./scripts/check-content-integrity.mjs"
+  },
+  "dependencies": {
+    "@next/swc-win32-x64-msvc": "^14.1.0",
+    "es-abstract": "^1.24.1",
+    "language-subtag-registry": "^0.4.2",
+    "next": "14.1.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "tsconfig-paths": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.19",
+    "@types/react": "18.2.55",
+    "@types/react-dom": "18.2.19",
+    "autoprefixer": "10.4.17",
+    "eslint": "8.56.0",
+    "eslint-config-next": "14.1.0",
+    "postcss": "8.4.35",
+    "tailwindcss": "3.4.1",
+    "typescript": "5.3.3"
+  }
+}

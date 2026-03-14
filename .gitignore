@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+dist
+.DS_Store
+.eslintcache
+dev.out.log
+dev.err.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env*
+
